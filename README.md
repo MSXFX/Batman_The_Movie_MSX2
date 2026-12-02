@@ -5,7 +5,7 @@ Parche que convierte la cinta MSX1 original de *Batman The Movie* (Ocean, 1989) 
 
 El parche **no incluye el juego**: hacen falta las dos caras de la cinta original, en `.cas` o en `.tsx`.
 
-![Recorrido de la v80: menú, LEVEL 1, LEVEL 4, LEVEL 5, final, LEVEL 1](captura_v80.png)
+![Portada y comienzo de las fases 1 a 5](captura_v80.png)
 
 ## Qué hace falta
 
