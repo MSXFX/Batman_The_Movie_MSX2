@@ -141,6 +141,28 @@ python3 joystick/parche_joystick.py batman_v91.rom batman_v91_joy.rom
 
 Sale `batman_v91_joy.rom` (SHA-1 `5c4d022d3489e4a8a976b23a5952784c06ff2fe8`).
 
+#### Menú nuevo (opcional)
+
+`joystick/batman_v91_menu.ips` se aplica sobre `batman_v91_joy.rom` y cambia el menú de números
+por uno que se maneja con arriba, abajo y disparo:
+
+- *START GAME*, *DEFINE KEYS* y *MUSIC IN GAME* (el disparo cambia entre ON y OFF).
+- La opción elegida sale en amarillo. Al entrar está elegida la primera.
+- Vale el joystick 1 o el teclado: cursores y espacio.
+- Por defecto se juega con joystick o cursores, y espacio dispara. *DEFINE KEYS* sirve para
+  usar otras teclas, que se conservan entre partidas.
+- Si no se pulsa nada, pasa a los récords y la portada como antes.
+
+Con el script:
+
+```sh
+python3 joystick/parche_menu.py batman_v91_joy.rom batman_v91_menu.rom
+```
+
+Sale `batman_v91_menu.rom` (SHA-1 `b497567dc1c5c402c827fdc5f28dff27681cc601`). El código está en
+`joystick/menu.asm`; si se cambia, se ensambla con `sjasmplus menu.asm`, que genera los dos
+`.bin` que usa el script.
+
 ## La ROM
 
 - **MegaROM con mapper Konami SCC**, de 512 KB. El SCC solo se usa como mapper y el sonido
