@@ -163,6 +163,9 @@ Sale `batman_v91_menu.rom` (SHA-1 `b497567dc1c5c402c827fdc5f28dff27681cc601`). E
 `joystick/menu.asm`; si se cambia, se ensambla con `sjasmplus menu.asm`, que genera los dos
 `.bin` que usa el script.
 
+Las dos versiones (`batman_v91_joy.rom` y `batman_v91_menu.rom`) se han probado en openMSX y en
+MiSTer FPGA (core MSX), y funcionan bien.
+
 ## La ROM
 
 - **MegaROM con mapper Konami SCC**, de 512 KB. El SCC solo se usa como mapper y el sonido
