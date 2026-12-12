@@ -121,6 +121,26 @@ La ROM no se parece byte a byte a la cinta, porque el código del juego va en ot
 Un IPS solo puede escribir bytes, así que ocuparía más de 500 KB con todo el juego dentro. El
 BPS copia esos trozos de la cinta de quien lo aplica: ocupa 101 KB y solo lleva lo nuevo.
 
+### Parche de joystick (opcional)
+
+`joystick/batman_v91_joy.ips` se aplica sobre `batman_v91.rom` (el SHA-1 de la tabla anterior)
+y permite jugar solo con joystick, por ejemplo en una MiSTer o en una Steam Deck:
+
+- El disparo del joystick 1 (A o B) vale en todas las esperas: portada, menú, rótulo LEVEL,
+  tras perder una vida y tabla de récords.
+- En el menú, el disparo elige *3 JOYSTICK*.
+- Al empezar fase y tras perder una vida hay que soltar y volver a pulsar, para que el disparo
+  que se tenía pulsado no se salte el rótulo.
+- El teclado funciona como antes.
+
+Se aplica con Flips o Rom Patcher JS, o con el script, que comprueba la ROM:
+
+```sh
+python3 joystick/parche_joystick.py batman_v91.rom batman_v91_joy.rom
+```
+
+Sale `batman_v91_joy.rom` (SHA-1 `5c4d022d3489e4a8a976b23a5952784c06ff2fe8`).
+
 ## La ROM
 
 - **MegaROM con mapper Konami SCC**, de 512 KB. El SCC solo se usa como mapper y el sonido
