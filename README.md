@@ -27,6 +27,8 @@ Hay un parche para cada formato:
 | `batman_v91_cas.bps` | los dos `.cas`, la cara A y detrás la B |
 | `batman_v91_tsx.bps` | los dos `.tsx`, la cara A y detrás la B |
 
+Para jugar solo con joystick hay parches aparte: ver [Extra: jugar solo con joystick](#extra-jugar-solo-con-joystick-de-fransx).
+
 ## Cómo aplicarlo
 
 ### Con PatchFX
@@ -121,10 +123,21 @@ La ROM no se parece byte a byte a la cinta, porque el código del juego va en ot
 Un IPS solo puede escribir bytes, así que ocuparía más de 500 KB con todo el juego dentro. El
 BPS copia esos trozos de la cinta de quien lo aplica: ocupa 101 KB y solo lleva lo nuevo.
 
-### Parche de joystick (opcional)
+## Extra: jugar solo con joystick (de FranSX)
 
-`joystick/batman_v91_joy.ips` se aplica sobre `batman_v91.rom` (el SHA-1 de la tabla anterior)
-y permite jugar solo con joystick, por ejemplo en una MiSTer o en una Steam Deck:
+**FranSX** ([FranSX74](https://github.com/FranSX74)) ha hecho estos parches para poder jugar
+sin teclado, por ejemplo en una MiSTer o en una Steam Deck. Los ha probado en openMSX y en
+MiSTer FPGA (core MSX). Gracias, FranSX.
+
+Hay dos versiones. Las dos son opcionales y se aplican a las mismas caras que el parche normal,
+**en lugar de** `batman_v91_cas.bps` / `batman_v91_tsx.bps` (no encima):
+
+| Parche | Qué lleva |
+|---|---|
+| `joystick/batman_v91_joy_cas.bps` / `_tsx.bps` | Solo joystick |
+| `joystick/batman_v91_menu_cas.bps` / `_tsx.bps` | Joystick y menú nuevo |
+
+**Solo joystick:**
 
 - El disparo del joystick 1 (A o B) vale en todas las esperas: portada, menú, rótulo LEVEL,
   tras perder una vida y tabla de récords.
@@ -133,38 +146,43 @@ y permite jugar solo con joystick, por ejemplo en una MiSTer o en una Steam Deck
   que se tenía pulsado no se salte el rótulo.
 - El teclado funciona como antes.
 
-Se aplica con Flips o Rom Patcher JS, o con el script, que comprueba la ROM:
+**Joystick y menú nuevo:** lo mismo, y además cambia el menú de números por uno que se maneja
+con arriba, abajo y disparo (joystick 1, o cursores y espacio):
 
-```sh
-python3 joystick/parche_joystick.py batman_v91.rom batman_v91_joy.rom
-```
-
-Sale `batman_v91_joy.rom` (SHA-1 `5c4d022d3489e4a8a976b23a5952784c06ff2fe8`).
-
-#### Menú nuevo (opcional)
-
-`joystick/batman_v91_menu.ips` se aplica sobre `batman_v91_joy.rom` y cambia el menú de números
-por uno que se maneja con arriba, abajo y disparo:
-
-- *START GAME*, *DEFINE KEYS* y *MUSIC IN GAME* (el disparo cambia entre ON y OFF).
-- La opción elegida sale en amarillo. Al entrar está elegida la primera.
-- Vale el joystick 1 o el teclado: cursores y espacio.
+- *START GAME*, *DEFINE KEYS* y *MUSIC IN GAME* (el disparo cambia entre ON y OFF). La opción
+  elegida sale en amarillo.
 - Por defecto se juega con joystick o cursores, y espacio dispara. *DEFINE KEYS* sirve para
   usar otras teclas, que se conservan entre partidas.
 - Si no se pulsa nada, pasa a los récords y la portada como antes.
+- En este menú no está el truco de energía infinita. El de pasar de fase sí funciona.
 
-Con el script:
+![Menú nuevo](joystick/captura_menu_joystick.png)
+
+Se aplican igual que el parche normal (PatchFX, el script, o Flips / Rom Patcher JS con las
+caras juntadas). Por ejemplo:
 
 ```sh
+python3 parche_bps.py aplica joystick/batman_v91_joy_cas.bps batman_v91_joy.rom "Batman - The Movie (1989)(Ocean Software)(Side A)[RUN'CAS-'].cas" "Batman - The Movie (1989)(Ocean Software)(Side B)[RUN'CAS-'].cas"
+python3 parche_bps.py aplica joystick/batman_v91_menu_tsx.bps batman_v91_menu.rom "BatMan The Movie (1989)(Ocean, ERBE)(DoubleJewel)(Side A)(ES)(en)[!][RUN'CAS-'][v0.8.5b].tsx" "BatMan The Movie (1989)(Ocean, ERBE)(DoubleJewel)(Side B)(ES)(en)[!][RUN'CAS-'][v0.8.5b].tsx"
+```
+
+| ROM que sale | SHA-1 | SHA-256 |
+|---|---|---|
+| `batman_v91_joy.rom` | `5c4d022d3489e4a8a976b23a5952784c06ff2fe8` | `7b6b3ef6cdb09abeaf9b234f1a551d1326ccc12ba3c2c38b200648f4378848ef` |
+| `batman_v91_menu.rom` | `b497567dc1c5c402c827fdc5f28dff27681cc601` | `066fac6ecbd38ad1f8c26eb0e467bb92765ffc6eb4aac193b1aac50a7b42c11b` |
+
+Quien ya tenga `batman_v91.rom` puede usar los IPS originales de FranSX, que van encima de esa
+ROM: `joystick/batman_v91_joy.ips` sobre `batman_v91.rom` y después
+`joystick/batman_v91_menu.ips` sobre la ROM que sale. También hay scripts que los aplican y
+comprueban la ROM:
+
+```sh
+python3 joystick/parche_joystick.py batman_v91.rom batman_v91_joy.rom
 python3 joystick/parche_menu.py batman_v91_joy.rom batman_v91_menu.rom
 ```
 
-Sale `batman_v91_menu.rom` (SHA-1 `b497567dc1c5c402c827fdc5f28dff27681cc601`). El código está en
-`joystick/menu.asm`; si se cambia, se ensambla con `sjasmplus menu.asm`, que genera los dos
-`.bin` que usa el script.
-
-Las dos versiones (`batman_v91_joy.rom` y `batman_v91_menu.rom`) se han probado en openMSX y en
-MiSTer FPGA (core MSX), y funcionan bien.
+El código del menú está en `joystick/menu.asm` (sjasmplus). Estos parches son para la v91: con
+otra versión del juego habrá que rehacerlos.
 
 ## La ROM
 
@@ -220,3 +238,4 @@ MiSTer FPGA (core MSX), y funcionan bien.
 - Juego original: *Batman The Movie*, © 1989 Ocean Software. Música: Matthew Cannon.
 - Gráficos MSX2: Guantxip.
 - Port: FX, con ayuda de Claude (Anthropic).
+- Parches de joystick y menú nuevo: FranSX.
